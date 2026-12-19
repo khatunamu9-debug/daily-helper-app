@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2457d6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>দৈনন্দিন সহায়ক</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">YOUR EVERYDAY TOOLKIT</p>
+      <h1>দৈনন্দিন সহায়ক</h1>
+      <p class="sub">প্রতিদিনের দরকারি কাজ, এক জায়গায়।</p>
+    </div>
+    <div class="mark">✦</div>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="টুল নির্বাচন">
+      <button class="tab active" data-panel="calculator">ক্যালকুলেটর</button>
+      <button class="tab" data-panel="notes">নোটপ্যাড</button>
+      <button class="tab" data-panel="converter">কনভার্টার</button>
+    </nav>
+
+    <section id="calculator" class="panel active">
+      <div class="section-heading">
+        <div><p class="eyebrow">QUICK MATH</p><h2>ক্যালকুলেটর</h2></div>
+        <span class="pill">সহজ হিসাব</span>
+      </div>
+      <div class="calculator">
+        <div class="display">
+          <div id="calc-expression" class="expression">হিসাব শুরু করুন</div>
+          <output id="calc-result" aria-live="polite">0</output>
+        </div>
+        <div class="keys">
+          <button class="key utility" data-action="clear">AC</button>
+          <button class="key utility" data-action="delete">⌫</button>
+          <button class="key utility" data-value="%">%</button>
+          <button class="key operator" data-value="/">÷</button>
+          <button class="key" data-value="7">7</button>
+          <button class="key" data-value="8">8</button>
+          <button class="key" data-value="9">9</button>
+          <button class="key operator" data-value="*">×</button>
+          <button class="key" data-value="4">4</button>
+          <button class="key" data-value="5">5</button>
+          <button class="key" data-value="6">6</button>
+          <button class="key operator" data-value="-">−</button>
+          <button class="key" data-value="1">1</button>
+          <button class="key" data-value="2">2</button>
+          <button class="key" data-value="3">3</button>
+          <button class="key operator" data-value="+">+</button>
+          <button class="key zero" data-value="0">0</button>
+          <button class="key" data-value=".">.</button>
+          <button class="key equals" data-action="equals">=</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes" class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">SAVE YOUR THOUGHTS</p><h2>নোটপ্যাড</h2></div>
+        <span class="pill">এই ডিভাইসে সেভ হবে</span>
+      </div>
+      <div class="note-card">
+        <label for="note-title">নোটের শিরোনাম</label>
+        <input id="note-title" type="text" placeholder="যেমন: আজকের কাজ">
+        <label for="note-body">তোমার নোট</label>
+        <textarea id="note-body" rows="5" placeholder="এখানে লিখে রাখো..."></textarea>
+        <button id="save-note" class="primary">নোট সেভ করো</button>
+        <p id="note-status" class="status" aria-live="polite"></p>
+      </div>
+      <div class="saved-heading"><h3>সেভ করা নোট</h3><span id="note-count" class="count">0</span></div>
+      <div id="notes-list" class="notes-list"><p class="empty">এখনও কোনো নোট সেভ করা হয়নি।</p></div>
+    </section>
+
+    <section id="converter" class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">MEASURE WITH EASE</p><h2>ইউনিট কনভার্টার</h2></div>
+        <span class="pill">দ্রুত রূপান্তর</span>
+      </div>
+      <div class="note-card">
+        <label for="convert-type">কী রূপান্তর করবে?</label>
+        <select id="convert-type">
+          <option value="length">দৈর্ঘ্য</option>
+          <option value="weight">ওজন</option>
+          <option value="temperature">তাপমাত্রা</option>
+        </select>
+        <div class="two-col">
+          <div><label for="from-value">পরিমাণ</label><input id="from-value" type="number" value="1" step="any"></div>
+          <div><label for="from-unit">যে একক থেকে</label><select id="from-unit"></select></div>
+        </div>
+        <label for="to-unit">যে এককে</label>
+        <select id="to-unit"></select>
+        <div class="result-card"><span>ফলাফল</span><strong id="convert-result">100 সেন্টিমিটার</strong></div>
+      </div>
+    </section>
+  </main>
+  <footer>তোমার দৈনন্দিন কাজকে আরও সহজ করতে ❤️<br><small id="offline-status">অফলাইন ব্যবহারের জন্য প্রস্তুত হচ্ছে…</small></footer>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(() => { const s=document.getElementById("offline-status"); if(s) s.textContent="অফলাইন ব্যবহারের সুবিধা চালু আছে"; })
+          .catch(() => { const s=document.getElementById("offline-status"); if(s) s.textContent="অফলাইন সেটআপ সম্পূর্ণ হয়নি"; });
+      });
+    }
+  </script>
+</body>
+</html>
