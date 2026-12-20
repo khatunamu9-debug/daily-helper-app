@@ -1,0 +1,19 @@
+{
+  "name": "দৈনন্দিন সহায়ক",
+  "short_name": "দৈনন্দিন সহায়ক",
+  "description": "ক্যালকুলেটর, নোটপ্যাড ও ইউনিট কনভার্টার—এক জায়গায়।",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fc",
+  "theme_color": "#2457d6",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
